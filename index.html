@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azul Restaurant — Fresh Mexican in Mill Creek, WA</title>
+  <meta name="description" content="Azul Restaurant — fresh Mexican food in Mill Creek, WA. Est. 2006. Fresh ingredients. Bold flavors. Happy hour daily." />
+
+  <!-- Bootstrap 5 (local copy) -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER (Bootstrap navbar) ================= -->
+  <nav class="navbar navbar-expand-lg site-header" id="top" aria-label="Main navigation">
+    <div class="container header-inner">
+
+      <!-- Logo -->
+      <a class="navbar-brand brand" href="#top" aria-label="Azul Restaurant — Home">
+        <span class="brand-name">Azul</span>
+        <span class="brand-sub">Restaurant</span>
+      </a>
+
+      <!-- Mobile toggle (Bootstrap collapse) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav + CTA -->
+      <div class="collapse navbar-collapse main-nav" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visit">Visit</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        </ul>
+        <a href="#order" class="btn btn-teal header-cta ms-lg-4">Order Online</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">Est. 2006 <span class="dot">&bull;</span> Fresh Mexican <span class="dot">&bull;</span> Mill Creek</p>
+        <h1 class="hero-title">Mill Creek&rsquo;s Restaurant</h1>
+        <p class="hero-subtitle">Fresh ingredients. Bold flavors. Happy hour daily.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-ghost hero-btn">View Menu</a>
+          <a href="#order" class="btn btn-teal hero-btn">Order Online</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INFO BAR ================= -->
+    <section class="info-bar" aria-label="Hours, location and contact">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+
+          <!-- Hours -->
+          <div class="col-6 col-lg-3">
+            <div class="info-item">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <div class="info-text">
+                <p class="info-label">Today&rsquo;s Hours</p>
+                <p class="info-value">11:00 AM &ndash; Midnight</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="col-6 col-lg-3">
+            <div class="info-item">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11z"></path>
+                <circle cx="12" cy="10" r="2.6"></circle>
+              </svg>
+              <div class="info-text">
+                <p class="info-label">15118 Main Street Suite 100</p>
+                <p class="info-value">Mill Creek, WA 98012</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-6 col-lg-3">
+            <div class="info-item">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path>
+              </svg>
+              <div class="info-text">
+                <p class="info-label">Call Us</p>
+                <p class="info-value">(425) 357-5600</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directions -->
+          <div class="col-6 col-lg-3">
+            <div class="info-item">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 6l6 6-6 6"></path>
+              </svg>
+              <div class="info-text">
+                <p class="info-label">Visit Us</p>
+                <a class="info-link" href="#visit">Directions <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 (next): Popular Dishes -->
+    <section class="placeholder">
+      <p>Next step: Popular Dishes&hellip;</p>
+    </section>
+
+  </main>
+
+  <!-- jQuery + Bootstrap JS (local copies) -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

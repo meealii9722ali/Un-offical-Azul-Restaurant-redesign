@@ -1,1 +1,37 @@
-# Un-offical-Azul-Restaurant-redesign
+# Azul Restaurant — Website
+
+Landing page for **Azul Restaurant** — fresh Mexican food in Mill Creek, WA.
+Rebuilt from a design mockup, coded section by section.
+
+## Tech stack
+- HTML5 + CSS3 (custom design system on top of Bootstrap)
+- [Bootstrap 5.3](https://getbootstrap.com/) — navbar, grid, buttons, collapse (local copy in `vendor/`)
+- [jQuery 3.7](https://jquery.com/) — scroll effects, scrollspy, mobile menu (local copy in `vendor/`)
+
+> Bootstrap and jQuery are bundled locally in `vendor/` — no CDN or internet connection needed.
+
+## Sections built so far
+- [x] Header — sticky Bootstrap navbar, serif logo, nav links, teal **Order Online** CTA
+- [x] Hero — food background, headline, **View Menu** / **Order Online** buttons
+- [x] Info bar — hours · address · phone · directions (teal strip)
+- [ ] Popular Dishes
+- [ ] Happy Hour / Gift Cards
+- [ ] Contact + Footer
+
+## Run locally
+No build step — just open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 4173
+# then open http://localhost:4173
+```
+
+## Structure
+```
+azul-restaurant/
+├── index.html          # Page markup
+├── styles.css          # Custom styles (design tokens, sections)
+├── script.js           # jQuery interactions
+├── assets/             # Images
+└── vendor/             # bootstrap.min.css, bootstrap.bundle.min.js, jquery.min.js
+```

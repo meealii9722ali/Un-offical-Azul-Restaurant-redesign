@@ -1,0 +1,445 @@
+/* =========================================================
+   Azul Restaurant — styles.css
+   Built on: Bootstrap 5.3 + jQuery 3.7
+   Step 1: Header · Step 2: Hero + Info bar
+   ========================================================= */
+
+:root {
+  /* ----- Brand colors ----- */
+  --teal:       #12999e;
+  --teal-dark:  #0d7d82;
+  --navy:       #232a4d;
+  --ink:        #17181c;
+  --muted:      #5b6170;
+  --white:      #ffffff;
+
+  /* ----- Layout ----- */
+  --header-h: 100px;
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.10);
+
+  /* ----- Fonts ----- */
+  --font-serif: "Playfair Display", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ----- Bootstrap variable overrides ----- */
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-color: var(--ink);
+  --bs-link-color: var(--teal);
+  --bs-link-hover-color: var(--teal-dark);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 120px;
+}
+
+::selection {
+  background: var(--teal);
+  color: var(--white);
+}
+
+/* Container tuned to the design (wider gutters on desktop) */
+.container {
+  padding-inline: 24px;
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 1240px;
+    padding-inline: 40px;
+  }
+}
+
+/* =========================================================
+   HEADER  (Bootstrap navbar, restyled to the design)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  transition: box-shadow 0.25s ease;
+
+  /* Bootstrap navbar variables */
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-padding-x: 0;
+  --bs-navbar-color: var(--ink);
+  --bs-navbar-hover-color: var(--teal);
+  --bs-navbar-active-color: var(--teal);
+  --bs-navbar-brand-color: var(--navy);
+  --bs-navbar-brand-hover-color: var(--navy);
+  --bs-navbar-nav-link-padding-x: 0;
+  --bs-navbar-nav-link-padding-y: 6px;
+}
+
+/* Soft shadow once the page is scrolled */
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  min-height: var(--header-h);
+}
+
+/* ---------- Brand / logo ---------- */
+.site-header .navbar-brand {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0;
+  line-height: 1;
+  color: var(--navy);
+  transition: opacity 0.2s ease;
+}
+
+.site-header .navbar-brand:hover {
+  opacity: 0.85;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  margin-top: 5px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 3.5px;
+}
+
+/* ---------- Navigation links ---------- */
+.site-header .navbar-nav {
+  gap: 34px;
+}
+
+.site-header .nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+/* Teal underline that slides in on hover / active */
+.site-header .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  transition: right 0.25s ease;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+  color: var(--teal);
+}
+
+.site-header .nav-link:hover::after,
+.site-header .nav-link.active::after {
+  right: 0;
+}
+
+/* ---------- Buttons (Bootstrap variants) ---------- */
+.btn-teal {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #0b6f74;
+  --bs-btn-active-border-color: #0b6f74;
+  --bs-btn-focus-shadow-rgb: 18, 153, 158;
+  font-weight: 600;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+              border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out,
+              transform 0.2s ease;
+}
+
+.btn-teal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(18, 153, 158, 0.28);
+}
+
+.btn-teal:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: rgba(13, 17, 23, 0.50);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.80);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: rgba(13, 17, 23, 0.72);
+  --bs-btn-hover-border-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: rgba(13, 17, 23, 0.85);
+  --bs-btn-active-border-color: #ffffff;
+  --bs-btn-focus-shadow-rgb: 255, 255, 255;
+  font-weight: 600;
+}
+
+/* Header CTA — pill shape */
+.header-cta {
+  --bs-btn-padding-y: 15px;
+  --bs-btn-padding-x: 32px;
+  --bs-btn-border-radius: 999px;
+  --bs-btn-font-size: 1rem;
+}
+
+/* ---------- Mobile toggler ---------- */
+.site-header .navbar-toggler {
+  padding: 8px;
+  margin-right: -8px;
+  border: 0;
+  box-shadow: none;
+}
+
+.site-header .navbar-toggler-icon {
+  width: 30px;
+  height: 30px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23232a4d' stroke-linecap='round' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Mobile collapsed menu */
+@media (max-width: 991.98px) {
+  .site-header .navbar-nav {
+    gap: 0;
+  }
+
+  .main-nav {
+    margin-top: 10px;
+    padding: 6px 2px 18px;
+    border-top: 1px solid #eef1f4;
+  }
+
+  .site-header .nav-link {
+    padding: 13px 4px;
+    font-size: 17px;
+  }
+
+  .site-header .nav-link::after {
+    display: none;
+  }
+
+  .header-cta {
+    margin-top: 12px;
+    margin-left: 4px;
+  }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 600px;
+  padding: 100px 0;
+  text-align: center;
+  color: var(--white);
+  background:
+    linear-gradient(180deg, rgba(9, 13, 18, 0.55) 0%, rgba(9, 13, 18, 0.35) 45%, rgba(9, 13, 18, 0.65) 100%),
+    url("assets/hero.jpg") center / cover no-repeat;
+}
+
+.hero-inner {
+  max-width: 900px;
+  /* Entrance animation (class added by jQuery on load) */
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero-inner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.hero-eyebrow {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-eyebrow .dot {
+  margin-inline: 8px;
+  opacity: 0.85;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 5.5vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-subtitle {
+  margin-top: 16px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hero-btn {
+  min-width: 168px;
+  --bs-btn-padding-y: 14px;
+  --bs-btn-padding-x: 30px;
+  --bs-btn-border-radius: 4px;
+  --bs-btn-font-size: 1.05rem;
+}
+
+/* =========================================================
+   INFO BAR (teal strip under the hero)
+   ========================================================= */
+.info-bar {
+  padding: 26px 0;
+  background: var(--teal);
+  color: var(--white);
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.info-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
+
+.info-label,
+.info-value {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.info-label {
+  font-weight: 700;
+}
+
+.info-value {
+  font-weight: 600;
+}
+
+.info-link {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.info-link:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================================
+   TEMPORARY PLACEHOLDER (removed when Popular Dishes is built)
+   ========================================================= */
+.placeholder {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  background: #f6f8f9;
+  color: #7c8698;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+}
+
+/* =========================================================
+   RESPONSIVE — header / hero
+   ========================================================= */
+@media (max-width: 991.98px) {
+  :root {
+    --header-h: 84px;
+  }
+
+  .brand-name {
+    font-size: 38px;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 72px 0;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+
+  .info-label,
+  .info-value {
+    font-size: 13.5px;
+  }
+
+  .info-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
