@@ -29,7 +29,7 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Nav + CTA -->
+      <!-- Nav + cart + CTA -->
       <div class="collapse navbar-collapse main-nav" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
@@ -37,7 +37,18 @@
           <li class="nav-item"><a class="nav-link" href="#visit">Visit</a></li>
           <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
         </ul>
-        <a href="#order" class="btn btn-teal header-cta ms-lg-4">Order Online</a>
+
+        <!-- Cart (counter updated by jQuery) -->
+        <a href="#order" class="cart-link ms-lg-3" id="cartLink" aria-label="Shopping cart">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1.1 12H7.1L6 8z"></path>
+            <path d="M9 10V6a3 3 0 0 1 6 0v4"></path>
+          </svg>
+          <span class="cart-count d-none" id="cartCount">0</span>
+        </a>
+
+        <a href="#order" class="btn btn-teal header-cta ms-lg-3">Order Online</a>
       </div>
 
     </div>
@@ -54,6 +65,89 @@
         <div class="hero-actions">
           <a href="#menu" class="btn btn-ghost hero-btn">View Menu</a>
           <a href="#order" class="btn btn-teal hero-btn">Order Online</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POPULAR DISHES ================= -->
+    <section class="dishes" id="menu">
+      <div class="container">
+
+        <div class="section-head">
+          <h2 class="section-title">Popular Dishes</h2>
+          <p class="section-sub">Our guests&rsquo; favorites, made fresh daily</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+          <!-- Card 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="dish-card">
+              <div class="dish-media">
+                <img class="dish-img" src="assets/dishes/guacamole.jpg" alt="Classic guacamole served with tortilla chips" loading="lazy" />
+              </div>
+              <div class="dish-body">
+                <h3 class="dish-name">Classic Guacamole</h3>
+                <p class="dish-desc">House-made with avocado, cilantro, lime &amp; tomato</p>
+                <div class="dish-foot">
+                  <span class="dish-price">$10</span>
+                  <button type="button" class="btn btn-teal btn-cart" data-dish="Classic Guacamole">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="dish-card">
+              <div class="dish-media">
+                <img class="dish-img" src="assets/dishes/salsa.jpg" alt="Roasted salsa served with crispy tortilla chips" loading="lazy" />
+              </div>
+              <div class="dish-body">
+                <h3 class="dish-name">Salsa &amp; House Chips</h3>
+                <p class="dish-desc">Roasted salsa, crispy corn tortilla chips</p>
+                <div class="dish-foot">
+                  <span class="dish-price">$8</span>
+                  <button type="button" class="btn btn-teal btn-cart" data-dish="Salsa &amp; House Chips">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="dish-card">
+              <div class="dish-media">
+                <img class="dish-img" src="assets/dishes/tacos.jpg" alt="Tacos al pastor with pineapple, cilantro and onion" loading="lazy" />
+              </div>
+              <div class="dish-body">
+                <h3 class="dish-name">Tacos Al Pastor</h3>
+                <p class="dish-desc">Pineapple, cilantro, onion, lime on corn tortillas</p>
+                <div class="dish-foot">
+                  <span class="dish-price">$14</span>
+                  <button type="button" class="btn btn-teal btn-cart" data-dish="Tacos Al Pastor">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="dish-card">
+              <div class="dish-media">
+                <img class="dish-img" src="assets/dishes/fajitas.jpg" alt="Chicken fajitas with bell peppers and onions" loading="lazy" />
+              </div>
+              <div class="dish-body">
+                <h3 class="dish-name">Chicken Fajitas</h3>
+                <p class="dish-desc">Bell peppers &amp; onions, served with rice &amp; beans</p>
+                <div class="dish-foot">
+                  <span class="dish-price">$16</span>
+                  <button type="button" class="btn btn-teal btn-cart" data-dish="Chicken Fajitas">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
         </div>
       </div>
     </section>
@@ -126,12 +220,22 @@
       </div>
     </section>
 
-    <!-- STEP 3 (next): Popular Dishes -->
+    <!-- STEP 4 (next): Happy Hour / Gift Cards -->
     <section class="placeholder">
-      <p>Next step: Popular Dishes&hellip;</p>
+      <p>Next step: Happy Hour &amp; Gift Cards&hellip;</p>
     </section>
 
   </main>
+
+  <!-- "Added to cart" toast (Bootstrap) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast cart-toast" id="cartToast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div class="toast-body" id="cartToastBody">Added to cart</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
 
   <!-- jQuery + Bootstrap JS (local copies) -->
   <script src="vendor/jquery.min.js"></script>

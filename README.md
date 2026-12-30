@@ -14,7 +14,7 @@ Rebuilt from a design mockup, coded section by section.
 - [x] Header — sticky Bootstrap navbar, serif logo, nav links, teal **Order Online** CTA
 - [x] Hero — food background, headline, **View Menu** / **Order Online** buttons
 - [x] Info bar — hours · address · phone · directions (teal strip)
-- [ ] Popular Dishes
+- [x] Popular Dishes — 4 cards with photos, prices and **Add to Cart** buttons (header cart counter + toast)
 - [ ] Happy Hour / Gift Cards
 - [ ] Contact + Footer
 

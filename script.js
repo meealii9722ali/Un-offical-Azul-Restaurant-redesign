@@ -1,7 +1,7 @@
 /* =========================================================
    Azul Restaurant — script.js
    Built on: jQuery 3.7 + Bootstrap 5.3
-   Step 1: Header · Step 2: Hero + Info bar
+   Step 1: Header · Step 2: Hero + Info bar · Step 3: Popular Dishes + Cart
    ========================================================= */
 
 $(function () {
@@ -69,4 +69,32 @@ $(function () {
   if (document.readyState === "complete") {
     $(".hero-inner").addClass("is-visible");
   }
+
+  /* ---------------------------------------------------------
+     5. Add to Cart (Popular Dishes)
+     --------------------------------------------------------- */
+  var cartItems = 0;
+  var $cartCount = $("#cartCount");
+  var $cartToastEl = $("#cartToast");
+  var cartToast = bootstrap.Toast.getOrCreateInstance($cartToastEl[0], { delay: 2200 });
+
+  $(document).on("click", ".btn-cart", function () {
+    var $btn = $(this);
+    var dish = $btn.data("dish");
+
+    // Update the header counter
+    cartItems += 1;
+    $cartCount.text(cartItems).removeClass("d-none");
+
+    // Show the toast
+    $("#cartToastBody").text(dish + " added to cart");
+    cartToast.show();
+
+    // Quick "Added" feedback on the button itself
+    var originalLabel = $btn.text();
+    $btn.prop("disabled", true).text("Added ✓");
+    setTimeout(function () {
+      $btn.prop("disabled", false).text(originalLabel);
+    }, 1400);
+  });
 });

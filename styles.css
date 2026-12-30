@@ -384,7 +384,160 @@ section[id] {
 }
 
 /* =========================================================
-   TEMPORARY PLACEHOLDER (removed when Popular Dishes is built)
+   POPULAR DISHES
+   ========================================================= */
+.dishes {
+  padding: 84px 0 90px;
+  background: var(--white);
+}
+
+.section-head {
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.section-sub {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 12px 18px;
+  background: var(--white);
+  border: 1px solid #eef0f3;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(16, 24, 40, 0.10);
+}
+
+.dish-media {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.dish-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.dish-card:hover .dish-img {
+  transform: scale(1.04);
+}
+
+.dish-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 8px 0;
+  text-align: center;
+}
+
+.dish-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dish-desc {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.dish-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.dish-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.btn-cart {
+  --bs-btn-padding-y: 8px;
+  --bs-btn-padding-x: 16px;
+  --bs-btn-border-radius: 999px;
+  --bs-btn-font-size: 13.5px;
+  white-space: nowrap;
+}
+
+/* ---------- Cart icon in the header ---------- */
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  padding: 6px;
+  color: var(--navy);
+  transition: color 0.2s ease;
+}
+
+.cart-link:hover {
+  color: var(--teal);
+}
+
+.cart-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+  background: var(--teal);
+  border-radius: 999px;
+}
+
+/* ---------- "Added to cart" toast ---------- */
+.cart-toast {
+  background: var(--navy);
+  color: var(--white);
+  border: 0;
+  border-radius: 12px;
+}
+
+.cart-toast .toast-body {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   TEMPORARY PLACEHOLDER (removed when Happy Hour / Gift Cards are built)
    ========================================================= */
 .placeholder {
   min-height: 320px;
