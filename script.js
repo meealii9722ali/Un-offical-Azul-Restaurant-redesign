@@ -2,6 +2,7 @@
    Azul Restaurant — script.js
    Built on: jQuery 3.7 + Bootstrap 5.3
    Step 1: Header · Step 2: Hero + Info bar · Step 3: Popular Dishes + Cart
+   Step 4: Happy Hour + Gift Cards
    ========================================================= */
 
 $(function () {
@@ -92,6 +93,16 @@ $(function () {
       price: parseFloat($card.find(".dish-price").text().replace(/[^0-9.]/g, "")) || 0,
       img: $card.find(".dish-img").attr("src")
     };
+  });
+
+  // Gift cards share the same cart; one entry per amount in the gift card dialog
+  function giftName(amount) {
+    return "$" + amount + " Gift Card";
+  }
+
+  $("#giftForm input[name='giftAmount']").each(function () {
+    var name = giftName(this.value);
+    catalog[name] = { name: name, price: parseFloat(this.value), img: "assets/gift-card.svg" };
   });
 
   var cart = loadCart();
@@ -317,17 +328,67 @@ $(function () {
   }
 
   render();
-});
 
+  /* ---------------------------------------------------------
+     6. Gift cards — pick an amount, add it to the cart
+     --------------------------------------------------------- */
+  function selectedGiftAmount() {
+    return $("#giftForm input[name='giftAmount']:checked").val();
+  }
 
-/* ---------- Step 4: Gift card button (jQuery) ---------- */
-$(function () {
-  $('#giftBtn').on('click', function () {
-    var $btn = $(this);
-    var original = $btn.text();
-    $btn.text('Coming soon!').prop('disabled', true);
-    setTimeout(function () {
-      $btn.text(original).prop('disabled', false);
-    }, 1800);
+  function updateGiftPreview() {
+    $("#giftPreviewAmount").text("$" + selectedGiftAmount());
+  }
+
+  $("#giftForm").on("change", "input[name='giftAmount']", updateGiftPreview);
+  updateGiftPreview(); // the browser may restore an earlier choice on reload
+
+  $("#giftForm").on("submit", function (e) {
+    e.preventDefault();
+    var name = giftName(selectedGiftAmount());
+
+    setQty(name, (cart[name] || 0) + 1);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("giftModal")).hide();
+    bumpBadge();
+    showToast(name + " added to cart");
   });
+
+  /* ---------------------------------------------------------
+     7. Happy Hour — label the slot that is on now, or the next one
+        Uses the restaurant's clock (Mill Creek, WA), not the visitor's
+     --------------------------------------------------------- */
+  function restaurantMinutes() {
+    var clock = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date());
+    return toMinutes(clock);
+  }
+
+  function toMinutes(hhmm) {
+    var parts = hhmm.split(":");
+    return (parseInt(parts[0], 10) % 24) * 60 + parseInt(parts[1], 10);
+  }
+
+  function updateHappyHour() {
+    var now = restaurantMinutes();
+    var $slots = $(".happy-slot");
+
+    var $current = $slots.filter(function () {
+      return now >= toMinutes($(this).attr("data-start")) && now < toMinutes($(this).attr("data-end"));
+    });
+    var $next = $slots.filter(function () {
+      return now < toMinutes($(this).attr("data-start"));
+    }).first();
+    if (!$next.length) { $next = $slots.first(); } // after the last slot: tomorrow's first one
+
+    $slots.removeClass("is-now").find(".slot-state").text("");
+    if ($current.length) {
+      $current.addClass("is-now").find(".slot-state").text("On now");
+    } else {
+      $next.find(".slot-state").text("Up next");
+    }
+  }
+
+  updateHappyHour();
+  window.setInterval(updateHappyHour, 30000);
 });

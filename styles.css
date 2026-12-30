@@ -1,13 +1,17 @@
 /* =========================================================
    Azul Restaurant — styles.css
    Built on: Bootstrap 5.3 + jQuery 3.7
-   Step 1: Header · Step 2: Hero + Info bar
+   Step 1: Header · Step 2: Hero + Info bar · Step 3: Popular Dishes + Cart
+   Step 4: Happy Hour + Gift Cards
    ========================================================= */
 
 :root {
   /* ----- Brand colors ----- */
   --teal:       #12999e;
   --teal-dark:  #0d7d82;
+  --teal-deep:  #0b6f74;
+  --teal-tint:  #aedbde;
+  --mist:       #f1f3f4;
   --navy:       #232a4d;
   --ink:        #17181c;
   --muted:      #5b6170;
@@ -848,134 +852,340 @@ section[id] {
 }
 
 /* =========================================================
-   TEMPORARY PLACEHOLDER (removed when Happy Hour / Gift Cards are built)
+   HAPPY HOUR + GIFT CARDS
+   Two separate bordered boxes. Desktop: Happy Hour takes 70% of the row,
+   Gift Cards takes what is left after the gap.
    ========================================================= */
-/* ================= STEP 4: HAPPY HOUR + GIFT CARDS ================= */
-.offers {
-  padding: 72px 0;
+.specials {
+  padding: 76px 0 88px;
   background: var(--white);
-}
-.offers-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-}
-@media (min-width: 992px) {
-  .offers-grid {
-    grid-template-columns: 7fr 3fr; /* Happy Hour = 70%, Gift Cards = 30% */
-  }
-}
-.offer-box {
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 44px 48px;
-  border: 2px solid var(--navy);
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: var(--shadow-md);
-}
-.offer-happy {
-  border-color: var(--teal);
-}
-.offer-gift {
-  border-color: var(--navy);
-  background: #f7fbfc;
-}
-.offer-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 8px;
-}
-.offer-title {
-  font-family: var(--font-serif);
-  font-size: 2.4rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 6px;
-  line-height: 1.1;
-}
-.offer-lead {
-  font-size: 1.05rem;
-  color: var(--muted);
-  margin: 0;
-}
-.offer-head {
-  margin-bottom: 26px;
-}
-.hh-times {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 22px;
-  display: grid;
-  gap: 14px;
-}
-.hh-item {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding: 18px 22px;
-  border-left: 4px solid var(--teal);
-  background: #f2fafa;
-  border-radius: 8px;
-}
-.hh-time {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--teal-dark);
-  white-space: nowrap;
-}
-.hh-desc {
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-.offer-note {
-  margin: auto 0 0;
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--muted);
-}
-.gift-text {
-  color: var(--ink);
-  line-height: 1.6;
-  margin: 0 0 28px;
-}
-.gift-btn {
-  margin-top: auto;
-  align-self: flex-start;
-  padding: 12px 26px;
-  font-weight: 600;
-  border-radius: 8px;
-}
-.btn-azul-teal {
-  --bs-btn-color: #ffffff;
-  --bs-btn-bg: var(--teal);
-  --bs-btn-border-color: var(--teal);
-  --bs-btn-hover-bg: var(--teal-dark);
-  --bs-btn-hover-border-color: var(--teal-dark);
-}
-@media (max-width: 767.98px) {
-  .offers { padding: 48px 0; }
-  .offer-box { padding: 30px 24px; }
-  .offer-title { font-size: 2rem; }
-  .hh-item { flex-direction: column; gap: 4px; }
-  .hh-time { white-space: normal; font-size: 1.2rem; }
 }
 
-.placeholder {
-  min-height: 320px;
+.specials-grid {
   display: grid;
-  place-items: center;
-  background: #f6f8f9;
-  color: #7c8698;
+  gap: 24px;
+}
+
+.special-box {
+  min-width: 0;
+  padding: 28px;
+  border: 2px solid var(--teal);
+  border-radius: 16px;
+}
+
+/* ---------- Happy Hour box ---------- */
+.happy-box {
+  display: grid;
+  gap: 24px;
+  background: var(--teal-tint);
+}
+
+.happy-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.happy-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--teal-deep);
+}
+
+.happy-icon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+}
+
+.happy-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.happy-lead {
+  margin: 14px 0 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.happy-slots {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each time slot is its own bordered box */
+.happy-slot {
+  padding: 14px 18px 15px;
+  border: 1.5px solid var(--teal-dark);
+  border-radius: 10px;
+  transition: background-color 0.25s ease;
+}
+
+.happy-slot.is-now {
+  background: var(--white);
+}
+
+.slot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.slot-time {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-state {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.is-now .slot-state {
+  color: var(--teal-deep);
+}
+
+.slot-text {
+  margin: 4px 0 0;
   font-size: 15px;
-  letter-spacing: 0.4px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.happy-note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #2b3a40;
+}
+
+.happy-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.happy-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 52%;
+}
+
+/* ---------- Gift Cards box ---------- */
+.gift-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--mist);
+}
+
+.gift-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.gift-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.gift-text {
+  max-width: 44ch;
+  margin: 14px 0 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.gift-btn {
+  --bs-btn-padding-y: 13px;
+  --bs-btn-padding-x: 24px;
+  --bs-btn-border-radius: 8px;
+  --bs-btn-font-size: 1rem;
+}
+
+/* ---------- Gift card dialog ---------- */
+.cart-modal .gift-body {
+  padding: 22px 24px 20px;
+}
+
+.gift-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 320px);
+  aspect-ratio: 1.586;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--navy);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.18);
+}
+
+.gift-preview > div:first-child {
+  padding: 20px 22px 0;
+}
+
+.gift-preview-name,
+.gift-preview-sub {
+  display: block;
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+.gift-preview-name {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.gift-preview-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.gift-preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--teal-dark);
+}
+
+.gift-preview-foot strong {
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+}
+
+.gift-amount {
+  padding: 12px 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--navy);
+  background: var(--white);
+  border: 1.5px solid #c9d0d8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.gift-amount:hover {
+  border-color: var(--teal);
+}
+
+.btn-check:checked + .gift-amount {
+  color: var(--white);
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.btn-check:focus-visible + .gift-amount {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout by screen size ---------- */
+/* Times on the left, photo on the right */
+@media (min-width: 768px) {
+  .happy-box {
+    grid-template-columns: minmax(0, 1fr) 36%;
+  }
+}
+
+/* Narrower: photo first, then the times */
+@media (max-width: 767.98px) {
+  .happy-photo {
+    order: -1;
+    height: clamp(220px, 58vw, 300px);
+  }
+
+  .happy-photo img {
+    object-position: 42% 44%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .specials {
+    padding: 56px 0 64px;
+  }
+
+  .special-box {
+    padding: 20px;
+  }
+
+  .gift-box {
+    padding-block: 32px;
+  }
+
+  .happy-title {
+    font-size: clamp(22px, 7vw, 27px);
+  }
+
+  .happy-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .happy-slot {
+    padding-inline: 14px;
+  }
+}
+
+/* Desktop: 70 / 30 */
+@media (min-width: 992px) {
+  .specials-grid {
+    grid-template-columns: 70% minmax(0, 1fr);
+  }
+
+  .gift-box {
+    padding-inline: 22px;
+  }
+
+  .gift-box .gift-btn {
+    --bs-btn-padding-x: 12px;
+    width: 100%;
+    max-width: 270px;
+  }
 }
 
 /* =========================================================

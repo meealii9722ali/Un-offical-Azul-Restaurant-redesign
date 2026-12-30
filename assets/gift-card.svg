@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-label="Azul gift card">
+  <rect width="144" height="144" fill="#aedbde"/>
+  <rect x="16" y="37" width="112" height="70" rx="8" fill="#232a4d"/>
+  <path d="M16 89h112v10a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#12999e"/>
+  <text x="72" y="74" text-anchor="middle" font-family="Playfair Display, Didot, Georgia, Times New Roman, serif" font-size="28" font-weight="700" fill="#ffffff">Azul</text>
+</svg>

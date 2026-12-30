@@ -18,7 +18,9 @@ Rebuilt from a design mockup, coded section by section.
   - quantity stepper (− / +) appears on the card once added
   - header cart icon (always visible, also on mobile) opens a **cart dialog**: items, quantities, subtotal, remove / clear
   - cart is saved in `localStorage`, so it survives a page reload
-- [x] Happy Hour / Gift Cards — two bordered boxes; Happy Hour takes 70% width on desktop, stacks on mobile
+- [x] Happy Hour + Gift Cards — two separate bordered boxes, Happy Hour takes 70% of the row on desktop
+  - each happy hour time slot is its own box and shows **On now** / **Up next** using the restaurant's local time
+  - **Purchase Gift Cards** opens a dialog: choose $25 / $50 / $75 / $100, it goes into the same cart
 - [ ] Contact + Footer
 
 ## Run locally
@@ -38,3 +40,6 @@ azul-restaurant/
 ├── assets/             # Images
 └── vendor/             # bootstrap.min.css, bootstrap.bundle.min.js, jquery.min.js
 ```
+
+## Photo credit
+- Happy hour margarita: [jose luis Umana on Pexels](https://www.pexels.com/photo/refreshing-classic-margarita-with-lime-garnish-32912253/)

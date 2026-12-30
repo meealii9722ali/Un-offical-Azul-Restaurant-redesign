@@ -244,42 +244,57 @@
       </div>
     </section>
 
-    <!-- STEP 4: Happy Hour (70%) + Gift Cards (30%) -->
-    <section class="offers" id="offers" aria-label="Happy hour and gift cards">
+    <!-- ================= HAPPY HOUR + GIFT CARDS (two bordered boxes, 70 / 30) ================= -->
+    <section class="specials" id="happy-hour" aria-label="Happy hour and gift cards">
       <div class="container">
-        <div class="offers-grid">
+        <div class="specials-grid">
 
-          <article class="offer-box offer-happy">
-            <header class="offer-head">
-              <span class="offer-eyebrow">Daily Specials</span>
-              <h2 class="offer-title">Happy Hour</h2>
-              <p class="offer-lead">Join us daily for drinks &amp; bites at special prices</p>
-            </header>
+          <!-- Happy Hour: 70% -->
+          <article class="special-box happy-box" aria-labelledby="happyTitle">
+            <div class="happy-content">
+              <div class="happy-head">
+                <svg class="happy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 6v6l3.5 2.5"></path>
+                </svg>
+                <h2 class="happy-title" id="happyTitle">Happy Hour</h2>
+              </div>
+              <p class="happy-lead">Join us daily for drinks &amp; bites at special prices</p>
 
-            <ul class="hh-times">
-              <li class="hh-item">
-                <span class="hh-time">2:00 PM &ndash; 5:00 PM</span>
-                <span class="hh-desc">Draft beers, margaritas &amp; bites</span>
-              </li>
-              <li class="hh-item">
-                <span class="hh-time">9:00 PM &ndash; 11:00 PM</span>
-                <span class="hh-desc">Late-night cocktails &amp; discounted appetizers</span>
-              </li>
-            </ul>
+              <ul class="happy-slots">
+                <!-- data-start / data-end drive the "On now" / "Up next" label (restaurant time) -->
+                <li class="happy-slot" data-start="14:00" data-end="17:00">
+                  <div class="slot-top">
+                    <h3 class="slot-time">2:00 PM &ndash; 5:00 PM</h3>
+                    <span class="slot-state"></span>
+                  </div>
+                  <p class="slot-text">Draft beers, margaritas &amp; bites</p>
+                </li>
+                <li class="happy-slot" data-start="21:00" data-end="23:00">
+                  <div class="slot-top">
+                    <h3 class="slot-time">9:00 PM &ndash; 11:00 PM</h3>
+                    <span class="slot-state"></span>
+                  </div>
+                  <p class="slot-text">Late-night cocktails &amp; discounted appetizers</p>
+                </li>
+              </ul>
 
-            <p class="offer-note">*Dine-in only. Valid daily. See menu for details.</p>
+              <p class="happy-note">*Dine-in only. Valid daily. See menu for details.</p>
+            </div>
+
+            <div class="happy-photo">
+              <img src="assets/happy-hour.jpg" width="900" height="1195" loading="lazy"
+                   alt="Margarita with lime and a salted rim on a wooden table" />
+            </div>
           </article>
 
-          <article class="offer-box offer-gift">
-            <header class="offer-head">
-              <span class="offer-eyebrow">Give a Taste</span>
-              <h2 class="offer-title">Gift Cards</h2>
-              <p class="offer-lead">The perfect gift for friends &amp; family</p>
-            </header>
-
+          <!-- Gift Cards: remaining 30% -->
+          <article class="special-box gift-box" id="gift-cards" aria-labelledby="giftTitle">
+            <h2 class="gift-title" id="giftTitle">Gift Cards</h2>
+            <p class="gift-lead">The perfect gift for friends &amp; family</p>
             <p class="gift-text">Available online or in store. Redeemable at Azul Restaurant or our sister restaurant, Indigo Kitchen in Lynnwood, WA.</p>
-
-            <button type="button" class="btn btn-azul-teal gift-btn" id="giftBtn">Purchase Gift Cards</button>
+            <button type="button" class="btn btn-teal gift-btn" data-bs-toggle="modal" data-bs-target="#giftModal">Purchase Gift Cards</button>
           </article>
 
         </div>
@@ -329,6 +344,53 @@
         </div>
 
       </div>
+    </div>
+  </div>
+
+  <!-- ================= GIFT CARD DIALOG (Bootstrap modal) ================= -->
+  <div class="modal fade" id="giftModal" tabindex="-1" aria-labelledby="giftModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content cart-modal" id="giftForm">
+
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title cart-title" id="giftModalTitle">Gift Cards</h2>
+            <p class="cart-sub">Choose an amount to add to your cart</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body gift-body">
+          <div class="gift-preview" aria-hidden="true">
+            <div>
+              <span class="gift-preview-name">Azul</span>
+              <span class="gift-preview-sub">Restaurant</span>
+            </div>
+            <div class="gift-preview-foot">
+              <span>Gift Card</span>
+              <strong id="giftPreviewAmount">$50</strong>
+            </div>
+          </div>
+
+          <!-- To change the amounts, edit the value + label pairs below -->
+          <fieldset class="gift-amounts">
+            <legend class="visually-hidden">Gift card amount</legend>
+            <input type="radio" class="btn-check" name="giftAmount" id="gift25" value="25" />
+            <label class="gift-amount" for="gift25">$25</label>
+            <input type="radio" class="btn-check" name="giftAmount" id="gift50" value="50" checked />
+            <label class="gift-amount" for="gift50">$50</label>
+            <input type="radio" class="btn-check" name="giftAmount" id="gift75" value="75" />
+            <label class="gift-amount" for="gift75">$75</label>
+            <input type="radio" class="btn-check" name="giftAmount" id="gift100" value="100" />
+            <label class="gift-amount" for="gift100">$100</label>
+          </fieldset>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-teal gift-btn w-100">Add to Cart</button>
+        </div>
+
+      </form>
     </div>
   </div>
 
