@@ -18,7 +18,7 @@ Rebuilt from a design mockup, coded section by section.
   - quantity stepper (− / +) appears on the card once added
   - header cart icon (always visible, also on mobile) opens a **cart dialog**: items, quantities, subtotal, remove / clear
   - cart is saved in `localStorage`, so it survives a page reload
-- [ ] Happy Hour / Gift Cards
+- [x] Happy Hour / Gift Cards — two bordered boxes; Happy Hour takes 70% width on desktop, stacks on mobile
 - [ ] Contact + Footer
 
 ## Run locally

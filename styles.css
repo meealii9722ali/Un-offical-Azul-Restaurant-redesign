@@ -850,6 +850,124 @@ section[id] {
 /* =========================================================
    TEMPORARY PLACEHOLDER (removed when Happy Hour / Gift Cards are built)
    ========================================================= */
+/* ================= STEP 4: HAPPY HOUR + GIFT CARDS ================= */
+.offers {
+  padding: 72px 0;
+  background: var(--white);
+}
+.offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 992px) {
+  .offers-grid {
+    grid-template-columns: 7fr 3fr; /* Happy Hour = 70%, Gift Cards = 30% */
+  }
+}
+.offer-box {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 48px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+.offer-happy {
+  border-color: var(--teal);
+}
+.offer-gift {
+  border-color: var(--navy);
+  background: #f7fbfc;
+}
+.offer-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.offer-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 6px;
+  line-height: 1.1;
+}
+.offer-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0;
+}
+.offer-head {
+  margin-bottom: 26px;
+}
+.hh-times {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 14px;
+}
+.hh-item {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--teal);
+  background: #f2fafa;
+  border-radius: 8px;
+}
+.hh-time {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+.hh-desc {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.offer-note {
+  margin: auto 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.gift-text {
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+.gift-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 12px 26px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.btn-azul-teal {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+}
+@media (max-width: 767.98px) {
+  .offers { padding: 48px 0; }
+  .offer-box { padding: 30px 24px; }
+  .offer-title { font-size: 2rem; }
+  .hh-item { flex-direction: column; gap: 4px; }
+  .hh-time { white-space: normal; font-size: 1.2rem; }
+}
+
 .placeholder {
   min-height: 320px;
   display: grid;

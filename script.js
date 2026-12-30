@@ -318,3 +318,16 @@ $(function () {
 
   render();
 });
+
+
+/* ---------- Step 4: Gift card button (jQuery) ---------- */
+$(function () {
+  $('#giftBtn').on('click', function () {
+    var $btn = $(this);
+    var original = $btn.text();
+    $btn.text('Coming soon!').prop('disabled', true);
+    setTimeout(function () {
+      $btn.text(original).prop('disabled', false);
+    }, 1800);
+  });
+});
