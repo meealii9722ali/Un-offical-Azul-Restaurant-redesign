@@ -23,13 +23,25 @@
         <span class="brand-sub">Restaurant</span>
       </a>
 
-      <!-- Mobile toggle (Bootstrap collapse) -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <!-- Cart + mobile toggle (always visible; the cart is NOT inside the collapsible menu) -->
+      <div class="header-actions">
+        <button type="button" class="cart-btn" id="cartBtn" data-bs-toggle="modal" data-bs-target="#cartModal"
+                aria-label="View cart, 0 items">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1.1 12H7.1L6 8z"></path>
+            <path d="M9 10V6a3 3 0 0 1 6 0v4"></path>
+          </svg>
+          <span class="cart-count d-none" id="cartCount">0</span>
+        </button>
 
-      <!-- Nav + cart + CTA -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <!-- Nav links (+ Order Online inside the mobile menu) -->
       <div class="collapse navbar-collapse main-nav" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
@@ -37,19 +49,11 @@
           <li class="nav-item"><a class="nav-link" href="#visit">Visit</a></li>
           <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
         </ul>
-
-        <!-- Cart (counter updated by jQuery) -->
-        <a href="#order" class="cart-link ms-lg-3" id="cartLink" aria-label="Shopping cart">
-          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 8h12l-1.1 12H7.1L6 8z"></path>
-            <path d="M9 10V6a3 3 0 0 1 6 0v4"></path>
-          </svg>
-          <span class="cart-count d-none" id="cartCount">0</span>
-        </a>
-
-        <a href="#order" class="btn btn-teal header-cta ms-lg-3">Order Online</a>
+        <a href="#order" class="btn btn-teal header-cta header-cta-mobile d-lg-none">Order Online</a>
       </div>
+
+      <!-- Desktop-only CTA (sits after the cart on wide screens) -->
+      <a href="#order" class="btn btn-teal header-cta header-cta-desktop d-none d-lg-inline-flex">Order Online</a>
 
     </div>
   </nav>
@@ -92,6 +96,11 @@
                 <div class="dish-foot">
                   <span class="dish-price">$10</span>
                   <button type="button" class="btn btn-teal btn-cart" data-dish="Classic Guacamole">Add to Cart</button>
+                  <div class="qty-stepper d-none" role="group" aria-label="Quantity for Classic Guacamole">
+                    <button type="button" class="qty-btn" data-dish="Classic Guacamole" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <span class="qty-value" aria-live="polite">0</span>
+                    <button type="button" class="qty-btn" data-dish="Classic Guacamole" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -109,6 +118,11 @@
                 <div class="dish-foot">
                   <span class="dish-price">$8</span>
                   <button type="button" class="btn btn-teal btn-cart" data-dish="Salsa &amp; House Chips">Add to Cart</button>
+                  <div class="qty-stepper d-none" role="group" aria-label="Quantity for Salsa &amp; House Chips">
+                    <button type="button" class="qty-btn" data-dish="Salsa &amp; House Chips" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <span class="qty-value" aria-live="polite">0</span>
+                    <button type="button" class="qty-btn" data-dish="Salsa &amp; House Chips" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -126,6 +140,11 @@
                 <div class="dish-foot">
                   <span class="dish-price">$14</span>
                   <button type="button" class="btn btn-teal btn-cart" data-dish="Tacos Al Pastor">Add to Cart</button>
+                  <div class="qty-stepper d-none" role="group" aria-label="Quantity for Tacos Al Pastor">
+                    <button type="button" class="qty-btn" data-dish="Tacos Al Pastor" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <span class="qty-value" aria-live="polite">0</span>
+                    <button type="button" class="qty-btn" data-dish="Tacos Al Pastor" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -143,6 +162,11 @@
                 <div class="dish-foot">
                   <span class="dish-price">$16</span>
                   <button type="button" class="btn btn-teal btn-cart" data-dish="Chicken Fajitas">Add to Cart</button>
+                  <div class="qty-stepper d-none" role="group" aria-label="Quantity for Chicken Fajitas">
+                    <button type="button" class="qty-btn" data-dish="Chicken Fajitas" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <span class="qty-value" aria-live="polite">0</span>
+                    <button type="button" class="qty-btn" data-dish="Chicken Fajitas" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -226,6 +250,50 @@
     </section>
 
   </main>
+
+  <!-- ================= CART DIALOG (Bootstrap modal) ================= -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content cart-modal">
+
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title cart-title" id="cartModalTitle">Your Cart</h2>
+            <p class="cart-sub" id="cartSub">No items yet</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <ul class="cart-list" id="cartList"></ul>
+
+          <div class="cart-empty" id="cartEmpty">
+            <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8h12l-1.1 12H7.1L6 8z"></path>
+              <path d="M9 10V6a3 3 0 0 1 6 0v4"></path>
+            </svg>
+            <p class="cart-empty-title">Your cart is empty</p>
+            <p class="cart-empty-text">Add a few favorites from our Popular Dishes.</p>
+            <button type="button" class="btn btn-teal" id="browseMenuBtn" data-bs-dismiss="modal">Browse Popular Dishes</button>
+          </div>
+        </div>
+
+        <div class="modal-footer cart-footer d-none" id="cartFooter">
+          <div class="cart-total">
+            <span>Subtotal</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <p class="cart-note">Tax and tip are calculated at checkout.</p>
+          <div class="cart-actions">
+            <button type="button" class="cart-clear" id="clearCartBtn">Clear cart</button>
+            <button type="button" class="btn btn-teal" id="checkoutBtn">Checkout</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- "Added to cart" toast (Bootstrap) -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
