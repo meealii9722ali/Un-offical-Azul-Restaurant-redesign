@@ -331,3 +331,13 @@ $(function () {
     }, 1800);
   });
 });
+
+/* ---------- Step 5: Contact form (footer) ---------- */
+$(function () {
+  $('#contactForm').on('submit', function (event) {
+    event.preventDefault();
+    $('#cartToastBody').text('Thanks! Your message has been sent.');
+    bootstrap.Toast.getOrCreateInstance(document.getElementById('cartToast'), { delay: 2600 }).show();
+    this.reset();
+  });
+});

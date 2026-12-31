@@ -19,7 +19,7 @@ Rebuilt from a design mockup, coded section by section.
   - header cart icon (always visible, also on mobile) opens a **cart dialog**: items, quantities, subtotal, remove / clear
   - cart is saved in `localStorage`, so it survives a page reload
 - [x] Happy Hour / Gift Cards — two bordered boxes; Happy Hour takes 70% width on desktop, stacks on mobile
-- [ ] Contact + Footer
+- [x] Contact + Footer — contact form (jQuery toast on submit), Hours & Location, copyright bar
 
 ## Run locally
 No build step — just open `index.html` in a browser, or serve the folder:

@@ -1025,3 +1025,124 @@ section[id] {
     height: 20px;
   }
 }
+
+/* =========================================================
+   FOOTER — CONTACT + HOURS & LOCATION
+   ========================================================= */
+.site-footer {
+  padding: 72px 0 0;
+  scroll-margin-top: 110px;
+  background: #212845;
+  color: var(--white);
+}
+
+.footer-title {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ----- Contact form ----- */
+.contact-form {
+  max-width: 380px;
+}
+
+.contact-form .form-label {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.contact-form .form-control {
+  padding: 9px 12px;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.contact-form .form-control::placeholder {
+  color: #9aa1ad;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(18, 153, 158, 0.25);
+}
+
+.contact-form textarea.form-control {
+  resize: vertical;
+}
+
+.btn-send {
+  --bs-btn-padding-y: 11px;
+  --bs-btn-border-radius: 4px;
+  --bs-btn-font-size: 15px;
+}
+
+/* ----- Hours & location ----- */
+.footer-info .footer-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer-info .footer-value {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-info .footer-gap {
+  margin-top: 18px;
+}
+
+.footer-link {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--teal);
+}
+
+/* ----- Bottom bar ----- */
+.footer-bottom {
+  margin-top: 56px;
+  padding: 18px 0;
+  background: #1a2036;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.footer-copy .sep {
+  margin: 0 6px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 991.98px) {
+  .site-footer {
+    padding-top: 56px;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+
+  .footer-copy {
+    font-size: 12.5px;
+  }
+}

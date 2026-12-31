@@ -44,8 +44,8 @@
       <!-- Nav links (+ Order Online inside the mobile menu) -->
       <div class="collapse navbar-collapse main-nav" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Visit</a></li>
+          <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visit">Visit</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Employment</a></li>
         </ul>
@@ -287,6 +287,71 @@
     </section>
 
   </main>
+
+  <!-- ================= FOOTER: CONTACT + HOURS & LOCATION ================= -->
+  <footer class="site-footer" id="visit">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- Contact form -->
+        <div class="col-12 col-lg-5">
+          <h2 class="footer-title">Contact Us</h2>
+
+          <form class="contact-form" id="contactForm">
+            <div class="mb-3">
+              <label class="form-label" for="contactName">Name</label>
+              <input type="text" class="form-control" id="contactName" placeholder="Your name" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="contactEmail">Email</label>
+              <input type="email" class="form-control" id="contactEmail" placeholder="your@email.com" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="contactMessage">Message</label>
+              <textarea class="form-control" id="contactMessage" rows="3" placeholder="How can we help you?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-teal btn-send w-100">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Hours & location -->
+        <div class="col-12 col-lg-6 offset-lg-1">
+          <h2 class="footer-title">Hours &amp; Location</h2>
+
+          <div class="footer-info">
+            <p class="footer-label">Hours of Operation:</p>
+            <p class="footer-value">Monday&ndash;Friday: 11:00 AM &ndash; Midnight</p>
+            <p class="footer-value">Saturday&ndash;Sunday: 10:00 AM &ndash; Midnight</p>
+
+            <p class="footer-label footer-gap">Address:</p>
+            <p class="footer-value">15118 Main Street Suite 100, Mill Creek, WA 98012</p>
+
+            <p class="footer-label footer-gap">Phone:</p>
+            <p class="footer-value"><a class="footer-link" href="tel:+14253575600">(425) 357-5600</a></p>
+
+            <p class="footer-label footer-gap">Email:</p>
+            <p class="footer-value"><a class="footer-link" href="mailto:millcreek@azulwa.com">millcreek@azulwa.com</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="footer-copy">
+          &copy; 2024 Azul Restaurant <span class="sep">&bull;</span> Mill Creek, WA
+          <span class="sep">&bull;</span> Made with care
+          <span class="sep">&bull;</span> <a href="#" class="footer-link">Privacy</a>
+          <span class="sep">&bull;</span> <a href="#" class="footer-link">Terms</a>
+        </p>
+      </div>
+    </div>
+  </footer>
 
   <!-- ================= CART DIALOG (Bootstrap modal) ================= -->
   <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalTitle" aria-hidden="true">
