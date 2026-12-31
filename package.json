@@ -1,0 +1,9 @@
+{
+  "name": "azul-restaurant",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Azul Restaurant — fresh Mexican food in Mill Creek, WA. Static site built with Bootstrap 5 + jQuery.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
